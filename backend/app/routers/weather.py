@@ -5,7 +5,7 @@ OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 weather_router = APIRouter()
 
 @weather_router.get("/api/weather")
-def get_weather(latitude: float, longtitude: float):
+def get_weather(latitude: float, longitude: float):
     if latitude < -90 or latitude > 90:
         raise HTTPException(
             status_code=422,
@@ -20,7 +20,7 @@ def get_weather(latitude: float, longtitude: float):
     request_parameters = {
         "latitude": latitude,
         "longitude": longitude,
-        "current:": (
+        "current": (
             "temperature_2m,"
             "relative_humidity_2m,"
             "apparent_temperature,"
@@ -59,10 +59,11 @@ def get_weather(latitude: float, longtitude: float):
 
 
     daily_precipitation_probabilities = daily_weather_data.get("precipitation_probability_max",)
-    daily_precipitation_probability = daily_precipitation_probabilities[0]
 
     if not daily_precipitation_probabilities:
         raise HTTPException(status_code=502, detail="Open-Meteo günlük yağış olasılığını göndermedi",)
+
+    daily_precipitation_probability = daily_precipitation_probabilities[0]
 
 
     weather_response = {
