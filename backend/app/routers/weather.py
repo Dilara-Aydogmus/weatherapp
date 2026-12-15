@@ -11,7 +11,7 @@ def get_weather(latitude: float, longitude: float):
             status_code=422,
             detail="Enlem -90 ile 90 arasında olmalıdır.",
         )
-    if longitude < -180 or longtitude > 180:
+    if longitude < -180 or longitude > 180:
         raise HTTPException(
             status_code=422,
             detail="Boylam -180 ile 180 arasında olmalıdır.",
