@@ -30,13 +30,12 @@ class ContextualBandit:
 
 
 
-    def create_context_vector(self,
-        temperature_c,
-        apparent_temperature_c,
-        humidity_percent,
-        precipitation_probability_percent,
-        wind_speed_kmh,
-    ):
+    def create_context_vector(self, recommendation_request):
+        temperature_c = recommendation_request.temperature_c
+        apparent_temperature_c = recommendation_request.apparent_temperature_c
+        humidity_percent = recommendation_request.humidity_percent
+        precipitation_probability_percent = recommendation_request.precipitation_probability_percent
+        wind_speed_kmh = recommendation_request.wind_speed_kmh
 
         context_vector = numpy.array(
             [1.0, temperature_c / 40.0, apparent_temperature_c / 40.0, humidity_percent /100.0,
