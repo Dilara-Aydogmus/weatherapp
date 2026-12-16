@@ -1,5 +1,5 @@
 import httpx
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException
 
 OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 weather_router = APIRouter()

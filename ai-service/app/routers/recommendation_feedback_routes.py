@@ -1,6 +1,6 @@
 from uuid import uuid4
 from fastapi import APIRouter, HTTPException
-from app.bandit import ContextualBandit
+from app.contextual_bandit import ContextualBandit
 from app.schemas.feedback_request import FeedbackRequest
 from app.schemas.feedback_type import FeedbackType
 from app.schemas.weather_context_request import WeatherContextRequest
