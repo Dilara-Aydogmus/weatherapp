@@ -1,8 +1,8 @@
 from uuid import uuid4
 from fastapi import APIRouter, HTTPException
 from app.contextual_bandit import ContextualBandit
-from app.schemas.feedback_request import FeedbackRequest
-from app.schemas.feedback_type import FeedbackType
+from app.schemas.backend_to_ai_feedback_request import BackendToAIFeedbackRequest
+from shared.schemas.feedback_type import FeedbackType
 from app.schemas.weather_context_request import WeatherContextRequest
 
 recommendation_router = APIRouter()
@@ -37,7 +37,7 @@ def create_recommendation(recommendation_request: WeatherContextRequest,):
 
 
 @recommendation_router.post("/api/feedback")
-def submit_feedback(feedback_request: FeedbackRequest):
+def submit_feedback(feedback_request: BackendToAIFeedbackRequest):
     recommendation_id = feedback_request.recommendation_id
 
     if recommendation_id not in pending_recommendations:
