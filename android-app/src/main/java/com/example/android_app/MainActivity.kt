@@ -13,6 +13,9 @@ import java.net.URL
 import java.net.URLEncoder
 
 import android.util.Log
+
+import com.example.android_app.citysearch.CitySearchResult
+
 private const val BACKEND_BASE_URL = "http://10.0.2.2:8000"
 class MainActivity : Activity () {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -91,26 +94,41 @@ class MainActivity : Activity () {
                     val responseText = responseBuilder.toString()
                     val responseObject = JSONObject(responseText)
                     val resultsArray = responseObject.getJSONArray("results")
-                    val locationNames = ArrayList<String>()
+                    val locations = ArrayList<CitySearchResult>()
 
                     for (index in 0 until resultsArray.length()){
                         val locationObject = resultsArray.getJSONObject(index)
-                        val locationName = locationObject.optString("name")
-                        val countryName = locationObject.optString("country")
-                        val formattedLocation = "$locationName, $countryName"
 
-                        locationNames.add(formattedLocation)
+                        val citySearchResult = CitySearchResult(
+                            name = locationObject.optString("name"),
+                            country = locationObject.optString("country"),
+                            administrativeArea = locationObject.optString("administrative_area"),
+                            latitude = locationObject.getDouble("latitude"),
+                            longitude = locationObject.getDouble("longitude"),
+                            timezone = locationObject.optString("timezone"),
+                        )
+                        locations.add(citySearchResult)
                     }
 
-                    if (locationNames.isEmpty()){
+                    if (locations.isEmpty()){
                         resultMessage = "Şehir bulunamadı"
 
                     } else {
                         val namesBuilder = StringBuilder()
 
-                        for (index in locationNames.indices) {
-                            namesBuilder.append(locationNames[index])
-                            if(index < locationNames.lastIndex){
+                        for (index in locations.indices) {
+                           val location = locations[index]
+                            val cityName = location.name ?: "İsimsiz şehir"
+                            val countryName = location.country ?: ""
+
+                            namesBuilder.append(cityName)
+
+                            if (countryName.isNotBlank()){
+                                namesBuilder.append(", ")
+                                namesBuilder.append(countryName)
+                            }
+
+                            if(index < locations.lastIndex){
                                 namesBuilder.append("\n")
                             }
                         }
